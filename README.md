@@ -53,6 +53,17 @@ cd WattMeter
 
 A self‑built app is not blocked by Gatekeeper.
 
+## Language
+
+There is only one download – it contains all languages. WattMeter automatically uses the language of your Mac. If your Mac's language is not supported, the app is shown in English.
+
+To use WattMeter in a different language than the rest of your Mac:
+
+1. Open **System Settings → General → Language & Region**.
+2. Under **Applications**, click **+**.
+3. Choose **WattMeter** and the language you want, then click **Add**.
+4. Quit and reopen WattMeter.
+
 ## How it works
 
 - Fast values (input power, input voltage/current, battery voltage/current, battery temperature) are read from the Mac's **System Management Controller (SMC)**, which updates about once per second.
@@ -83,5 +94,11 @@ WattMeter ist eine kleine Mac-App, die anzeigt, **mit wie viel Watt dein MacBook
 1. `WattMeter-x.y.z.zip` aus dem [neuesten Release](../../releases/latest) laden und entpacken.
 2. **WattMeter.app** in den Ordner **Programme** ziehen.
 3. Öffnen. Da die App nicht mit einem kostenpflichtigen Apple-Entwicklerzertifikat signiert ist, blockiert macOS sie beim ersten Mal: **Systemeinstellungen → Datenschutz & Sicherheit** öffnen, nach unten scrollen und bei WattMeter auf **Trotzdem öffnen** klicken. Alternativ im Terminal: `xattr -dr com.apple.quarantine /Applications/WattMeter.app`
+
+**Sprache:** Es gibt nur einen Download, darin sind alle Sprachen enthalten. WattMeter nimmt automatisch die Sprache deines Macs; wird sie nicht unterstützt, erscheint die App auf Englisch. Für eine andere Sprache nur in WattMeter:
+1. **Systemeinstellungen → Allgemein → Sprache & Region** öffnen.
+2. Unter **Apps** auf **+** klicken.
+3. **WattMeter** und die gewünschte Sprache wählen, dann **Hinzufügen** klicken.
+4. WattMeter beenden und neu öffnen.
 
 **Selbst bauen:** Mit den Xcode-Befehlszeilenwerkzeugen (`xcode-select --install`) im Projektordner `./build.sh --install` ausführen.
