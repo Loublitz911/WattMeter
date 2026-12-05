@@ -268,6 +268,7 @@ final class PowerModel: ObservableObject {
             let estimate = estimateRuntime(for: s, now: now)
             if estimate != runtime { runtime = estimate }
             if s != state { state = s }
+            LiveShare.shared.publish(self, now: now)
         }
     }
 

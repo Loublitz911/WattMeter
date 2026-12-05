@@ -18,6 +18,7 @@ A small native macOS app that shows **how many watts your MacBook is charging wi
 - History chart (2 min / 10 min / 1 h).
 - **Menu bar item** showing the current consumption, with a compact popover (last hour).
 - Optional start at login.
+- **Notch widget:** with [Dynamic Notch](https://github.com/Loublitz911/DynamicNotch) the readings also appear in the MacBook notch (consumption, charging, time left, last hour).
 - **Runs completely offline** – no network access, no analytics, nothing leaves your Mac. It only reads sensor values (read‑only).
 - Languages: English, Deutsch, Español, Français, Italiano, Português, 简体中文, 日本語, 한국어.
 
@@ -70,6 +71,13 @@ To use WattMeter in a different language than the rest of your Mac:
 - Battery details (percentage, capacity, cycle count, adapter info) come from the battery controller (`AppleSmartBattery` in the IORegistry).
 - macOS notifies the app immediately when a power adapter is connected or removed.
 
+## Use the readings in other apps
+
+WattMeter shares its readings locally with other apps on the same Mac – this is how the Wattmeter widget of [Dynamic Notch](https://github.com/Loublitz911/DynamicNotch) gets its data. Nothing leaves your Mac.
+
+- **Every second** a distributed notification `io.github.loublitz911.wattmeter.live` is posted. Its `userInfo` contains `systemW`, `inputW`, `batteryW` (+ = charging), `batteryV`, `percent`, `plugged`, `charging`, `adapterW`, `batteryTempC`, `remainingWh`, `runtimeMinutes`, `runtimeAverageW`, `runtimeBasisMinutes` and `updated` (Unix time).
+- **Every 30 seconds** the same values plus `history` – the last hour as 30‑second averages `[time, systemW, inputW, batteryW]` – are written to `~/Library/Application Support/WattMeter/live.json`.
+
 ## Adding a language
 
 Copy `Resources/de.lproj/Localizable.strings` to `Resources/<language-code>.lproj/Localizable.strings`, translate the right‑hand texts and add the language code to `CFBundleLocalizations` in `build.sh`. Pull requests are welcome.
@@ -100,5 +108,7 @@ WattMeter ist eine kleine Mac-App, die anzeigt, **mit wie viel Watt dein MacBook
 2. Unter **Apps** auf **+** klicken.
 3. **WattMeter** und die gewünschte Sprache wählen, dann **Hinzufügen** klicken.
 4. WattMeter beenden und neu öffnen.
+
+**Im Notch:** Mit [Dynamic Notch](https://github.com/Loublitz911/DynamicNotch) erscheinen die Werte auch als Widget im Notch deines MacBooks. WattMeter gibt die Messwerte dafür nur lokal an andere Apps auf deinem Mac weiter (jede Sekunde als System-Nachricht, alle 30 Sekunden mit Verlauf in `~/Library/Application Support/WattMeter/live.json`).
 
 **Selbst bauen:** Mit den Xcode-Befehlszeilenwerkzeugen (`xcode-select --install`) im Projektordner `./build.sh --install` ausführen.
